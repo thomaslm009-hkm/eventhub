@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "EventHub API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET List Active Events (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", ""]
+        }
+      }
+    },
+    {
+      "name": "POST Create Event (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Cloud Native Summit\",\n  \"description\": \"Kubernetes and Microservices\",\n  \"category\": 1,\n  \"price\": \"39.00\",\n  \"max_capacity\": 200,\n  \"registered_attendees\": 50,\n  \"is_active\": true,\n  \"event_date\": \"2027-03-15\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", ""]
+        }
+      }
+    },
+    {
+      "name": "POST Invalid Event (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Invalid Price Event\",\n  \"category\": 1,\n  \"price\": \"-10.00\",\n  \"max_capacity\": 0,\n  \"event_date\": \"2027-03-15\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", ""]
+        }
+      }
+    },
+    {
+      "name": "GET Event Detail (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/1/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", "1", ""]
+        }
+      }
+    },
+    {
+      "name": "GET Missing Event (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/9999/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", "9999", ""]
+        }
+      }
+    },
+    {
+      "name": "PUT Update Event (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Web Dev Conf\",\n  \"description\": \"Updated description\",\n  \"category\": 1,\n  \"price\": \"45.00\",\n  \"max_capacity\": 150,\n  \"registered_attendees\": 120,\n  \"is_active\": true,\n  \"event_date\": \"2027-04-01\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/1/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", "1", ""]
+        }
+      }
+    },
+    {
+      "name": "DELETE Event (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/events/1/",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "8000",
+          "path": ["api", "v1", "events", "1", ""]
+        }
+      }
+    }
+  ]
+}
